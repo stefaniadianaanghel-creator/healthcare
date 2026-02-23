@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horizon Consulting — Healthcare Clinic Finance Program</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --navy: #0f1e35;
+    --navy-mid: #1a2e4a;
+    --blue: #1d4ed8;
+    --blue-light: #3b82f6;
+    --mint: #10b981;
+    --mint-light: #d1fae5;
+    --muted: #6b7280;
+    --border: #e5e9f0;
+    --border-dark: #c8d0de;
+    --bg2: #f8fafc;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--navy); font-family:'Work Sans', sans-serif; font-weight:300; line-height:1.6; overflow-x:hidden; }
+
+  /* NAV */
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:20px 60px; background:rgba(255,255,255,0.95); backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+  }
+  .logo { font-family:'Libre Baskerville'; font-size:18px; font-weight:700; letter-spacing:0.02em; color:var(--navy); }
+  .logo span { color:var(--blue); }
+  .nav-contact { font-size:12px; color:var(--muted); letter-spacing:0.04em; }
+
+  /* HERO */
+  .hero {
+    min-height:100vh; padding:130px 60px 80px;
+    display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center;
+    background:var(--navy); color:#fff; position:relative; overflow:hidden;
+  }
+  .hero-bg-pattern {
+    position:absolute; right:0; top:0; bottom:0; width:50%;
+    background: linear-gradient(135deg, rgba(29,78,216,0.2) 0%, rgba(16,185,129,0.1) 100%);
+    border-left:1px solid rgba(255,255,255,0.06);
+  }
+  .hero-bg-pattern::before {
+    content:''; position:absolute; inset:0;
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(255,255,255,0.02) 40px, rgba(255,255,255,0.02) 41px),
+                      repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255,255,255,0.02) 40px, rgba(255,255,255,0.02) 41px);
+  }
+  .tag {
+    display:inline-block; font-size:10px; letter-spacing:0.25em; text-transform:uppercase;
+    color:var(--mint); border:1px solid rgba(16,185,129,0.3); padding:6px 14px; margin-bottom:32px;
+    font-family:'Work Sans'; font-weight:500;
+  }
+  .hero h1 {
+    font-family:'Libre Baskerville'; font-weight:400; font-size:clamp(40px,5vw,72px);
+    line-height:1.1; letter-spacing:-0.01em; color:#fff;
+  }
+  .hero h1 em { font-style:italic; color:var(--mint); }
+  .hero-sub { margin-top:24px; font-size:15px; color:rgba(255,255,255,0.6); line-height:1.85; max-width:440px; }
+  .hero-cta { margin-top:44px; display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  .btn {
+    background:var(--mint); color:#fff; padding:14px 32px;
+    font-family:'Work Sans'; font-size:12px; font-weight:500; letter-spacing:0.08em;
+    text-transform:uppercase; border:none; cursor:pointer; text-decoration:none; display:inline-block;
+    transition:background 0.2s;
+  }
+  .btn:hover { background:#059669; }
+  .btn-ghost {
+    background:transparent; color:rgba(255,255,255,0.8); border:1px solid rgba(255,255,255,0.2); padding:14px 32px;
+    font-family:'Work Sans'; font-size:12px; font-weight:500; letter-spacing:0.08em;
+    text-transform:uppercase; text-decoration:none; display:inline-block; transition:border-color 0.2s;
+  }
+  .btn-ghost:hover { border-color:rgba(255,255,255,0.5); color:#fff; }
+
+  /* HERO RIGHT — DATA CARDS */
+  .hero-right { position:relative; z-index:1; }
+  .data-card { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); padding:28px 32px; margin-bottom:16px; backdrop-filter:blur(10px); }
+  .data-card-label { font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.4); margin-bottom:10px; }
+  .data-card-value { font-family:'Libre Baskerville'; font-size:36px; font-weight:400; color:#fff; line-height:1; margin-bottom:6px; }
+  .data-card-value span { font-size:18px; color:var(--mint); }
+  .data-card-desc { font-size:12px; color:rgba(255,255,255,0.45); line-height:1.6; }
+
+  /* SECTIONS */
+  .section { padding:100px 60px; }
+  .section-label { font-size:10px; letter-spacing:0.3em; text-transform:uppercase; color:var(--blue); margin-bottom:14px; font-weight:500; }
+  .section-title { font-family:'Libre Baskerville'; font-size:clamp(32px,3.5vw,48px); font-weight:400; line-height:1.15; }
+  .section-title em { font-style:italic; color:var(--blue-light); }
+
+  /* PAIN */
+  .pain-section { padding:100px 60px; background:var(--bg2); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+  .pain-two-col { display:grid; grid-template-columns:1fr 1fr; gap:80px; margin-top:60px; }
+  .pain-col h3 { font-family:'Libre Baskerville'; font-size:20px; font-weight:400; color:var(--navy); margin-bottom:28px; padding-bottom:16px; border-bottom:2px solid var(--navy); }
+  .pain-col h3.blue { border-color:var(--blue); color:var(--blue); }
+  .pain-item { padding:20px 0; border-bottom:1px solid var(--border); display:grid; grid-template-columns:20px 1fr; gap:14px; }
+  .pain-item-dot { width:8px; height:8px; background:var(--mint); border-radius:50%; margin-top:6px; }
+  .pain-item h4 { font-size:13px; font-weight:600; letter-spacing:0.02em; margin-bottom:4px; color:var(--navy); }
+  .pain-item p { font-size:13px; color:var(--muted); line-height:1.7; }
+
+  /* SERVICES */
+  .services-section { padding:100px 60px; }
+  .services-header { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:end; margin-bottom:60px; }
+  .services-intro-text { font-size:14px; color:var(--muted); line-height:1.9; }
+  .services-table { border:1px solid var(--border); }
+  .service-row { display:grid; grid-template-columns:200px 1fr 80px; border-bottom:1px solid var(--border); }
+  .service-row:last-child { border-bottom:none; }
+  .service-row-head { background:var(--navy); color:#fff; }
+  .service-cell { padding:20px 24px; border-right:1px solid var(--border); font-size:13px; line-height:1.6; }
+  .service-cell:last-child { border-right:none; text-align:center; }
+  .service-row-head .service-cell { font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.6); }
+  .service-name { font-weight:500; color:var(--navy); }
+  .check { color:var(--mint); font-size:18px; }
+
+  /* TIERS */
+  .tiers-section { padding:100px 60px; background:var(--navy); color:#fff; }
+  .tiers-section .section-label { color:var(--mint); }
+  .tiers-section .section-title { color:#fff; }
+  .tiers-section .section-title em { color:var(--mint); }
+  .tiers-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:60px; }
+  .tier-card { border:1px solid rgba(255,255,255,0.1); padding:48px 36px; background:rgba(255,255,255,0.04); transition:border-color 0.2s; }
+  .tier-card:hover { border-color:rgba(255,255,255,0.25); }
+  .tier-card.featured { background:rgba(29,78,216,0.2); border-color:var(--blue-light); }
+  .tier-badge { display:inline-block; background:var(--mint); color:#fff; font-size:10px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; padding:4px 12px; margin-bottom:16px; }
+  .tier-name { font-family:'Libre Baskerville'; font-size:28px; font-weight:400; margin-bottom:6px; color:#fff; }
+  .tier-sub { font-size:12px; color:rgba(255,255,255,0.4); letter-spacing:0.04em; text-transform:uppercase; margin-bottom:28px; }
+  .tier-divider { height:1px; background:rgba(255,255,255,0.08); margin-bottom:24px; }
+  .tier-features { list-style:none; }
+  .tier-features li { font-size:13px; color:rgba(255,255,255,0.5); padding:7px 0; display:flex; gap:10px; align-items:start; line-height:1.5; }
+  .tier-features li.highlight { color:rgba(255,255,255,0.9); }
+  .tier-features li::before { content:'✓'; color:var(--mint); flex-shrink:0; font-size:12px; margin-top:1px; }
+
+  /* PROCESS */
+  .process-section { padding:100px 60px; border-top:1px solid var(--border); }
+  .process-timeline { margin-top:60px; position:relative; padding-left:60px; }
+  .process-timeline::before { content:''; position:absolute; left:20px; top:0; bottom:0; width:1px; background:var(--border-dark); }
+  .timeline-item { padding:0 0 48px 40px; position:relative; }
+  .timeline-item:last-child { padding-bottom:0; }
+  .timeline-dot { position:absolute; left:-40px; top:0; width:40px; height:40px; background:#fff; border:2px solid var(--navy); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Libre Baskerville'; font-size:15px; color:var(--navy); font-weight:700; z-index:1; }
+  .timeline-item.active .timeline-dot { background:var(--navy); color:#fff; border-color:var(--navy); }
+  .timeline-item h4 { font-size:14px; font-weight:600; letter-spacing:0.02em; margin-bottom:8px; color:var(--navy); }
+  .timeline-item p { font-size:13px; color:var(--muted); line-height:1.7; max-width:500px; }
+
+  /* FOUNDERS */
+  .founders-section { padding:100px 60px; background:var(--bg2); border-top:1px solid var(--border); }
+  .founders-grid { display:grid; grid-template-columns:1fr 1fr; gap:32px; margin-top:60px; }
+  .founder-card { background:#fff; border:1px solid var(--border); padding:48px; border-top:3px solid var(--navy); }
+  .founder-role { font-size:10px; letter-spacing:0.25em; text-transform:uppercase; color:var(--blue); margin-bottom:16px; font-weight:500; }
+  .founder-name { font-family:'Libre Baskerville'; font-size:28px; font-weight:400; margin-bottom:20px; line-height:1.1; }
+  .founder-bio { font-size:13px; color:var(--muted); line-height:1.85; }
+
+  /* CTA */
+  .cta-section { padding:100px 60px; background:var(--navy); color:#fff; text-align:center; border-top:1px solid rgba(255,255,255,0.06); }
+  .cta-section h2 { font-family:'Libre Baskerville'; font-size:clamp(36px,4.5vw,60px); font-weight:400; line-height:1.1; max-width:640px; margin:0 auto 20px; }
+  .cta-section h2 em { font-style:italic; color:var(--mint); }
+  .cta-section p { color:rgba(255,255,255,0.5); font-size:14px; margin-bottom:40px; }
+  .cta-email { font-family:'Libre Baskerville'; font-size:20px; color:var(--mint); margin-top:24px; display:block; font-style:italic; }
+
+  /* FOOTER */
+  footer { padding:28px 60px; border-top:1px solid rgba(255,255,255,0.08); background:var(--navy); display:flex; justify-content:space-between; align-items:center; }
+  .footer-logo { font-family:'Libre Baskerville'; font-size:16px; font-weight:700; color:#fff; }
+  .footer-logo span { color:var(--mint); }
+  .footer-copy { font-size:12px; color:rgba(255,255,255,0.3); }
+
+  @media(max-width:900px) {
+    nav, .hero, .section, .pain-section, .services-section, .tiers-section, .process-section, .founders-section, .cta-section { padding-left:24px; padding-right:24px; }
+    .hero, .pain-two-col, .services-header, .founders-grid, .tiers-grid { grid-template-columns:1fr; }
+    .hero { gap:40px; padding-top:110px; }
+    .hero-bg-pattern { display:none; }
+    .service-row { grid-template-columns:1fr; }
+    .service-cell { border-right:none; }
+    footer { flex-direction:column; gap:12px; text-align:center; }
+    nav { padding:16px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">HORIZON<span>.</span></div>
+  <div class="nav-contact">consulting@horizonuae.info</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div style="position:relative; z-index:1;">
+    <div class="tag">Healthcare Finance Program · Horizon Consulting</div>
+    <h1>Exceptional care.<br><em>Exceptional</em><br>financial clarity.</h1>
+    <p class="hero-sub">Clinic owners are brilliant practitioners. We handle the financial side — so your energy stays where it belongs: with your patients.</p>
+    <div class="hero-cta">
+      <a href="mailto:consulting@horizonuae.info" class="btn">Book a Free Health Check</a>
+      <a href="#tiers" class="btn-ghost">View Packages</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-bg-pattern"></div>
+    <div class="data-card">
+      <div class="data-card-label">Average Outstanding Receivables — Unmanaged Clinics</div>
+      <div class="data-card-value">AED 120k <span>+</span></div>
+      <div class="data-card-desc">Insurance claims sitting uncollected for 60–90 days with no follow-up system in place.</div>
+    </div>
+    <div class="data-card">
+      <div class="data-card-label">What clinic owners typically don't track</div>
+      <div class="data-card-value">Cost <span>per ∅</span></div>
+      <div class="data-card-desc">Revenue per doctor vs. their cost to the clinic. Which treatment types are actually profitable.</div>
+    </div>
+    <div class="data-card">
+      <div class="data-card-label">When financial problems become visible</div>
+      <div class="data-card-value">Year<span>-end</span></div>
+      <div class="data-card-desc">Most clinic owners only understand their financial situation when the accountant files — 12 months too late.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PAIN SECTION -->
+<section class="pain-section">
+  <div class="section-label">The Problem</div>
+  <h2 class="section-title">Clinics are complex businesses.<br><em>Most run without financial systems.</em></h2>
+  <div class="pain-two-col">
+    <div class="pain-col">
+      <h3>Common Financial Pain Points</h3>
+      <div class="pain-item">
+        <div><div class="pain-item-dot"></div></div>
+        <div>
+          <h4>Doctor-owners with no finance function</h4>
+          <p>You're an expert clinician. Finance is not your specialty — and that's exactly why the business suffers silently.</p>
+        </div>
+      </div>
+      <div class="pain-item">
+        <div><div class="pain-item-dot"></div></div>
+        <div>
+          <h4>Insurance billing chaos</h4>
+          <p>Outstanding claims pile up with no tracking system. Thousands of AED sitting uncollected every month.</p>
+        </div>
+      </div>
+      <div class="pain-item">
+        <div><div class="pain-item-dot"></div></div>
+        <div>
+          <h4>No cost-per-procedure visibility</h4>
+          <p>You don't know which treatments are profitable and which ones cost you money after overhead is applied.</p>
+        </div>
+      </div>
+      <div class="pain-item">
+        <div><div class="pain-item-dot"></div></div>
+        <div>
+          <h4>Multi-branch with no consolidated view</h4>
+          <p>Two or three clinics with completely separate financials. No idea of total performance as a group.</p>
+        </div>
+      </div>
+    </div>
+    <div class="pain-col">
+      <h3 class="blue">Expansion Blockers</h3>
+      <div class="pain-item">
+        <div><div class="pain-item-dot"></div></div>
+        <div>
+          <h4>Equipment decisions without ROI analysis</h4>
+          <p>AED 200k laser machine purchased on intuition, with no model showing when it breaks even or what it needs to generate.</p>
+        </div>
+      </div>
+      <div class="pain-item">
+        <div><div class="pain-item-dot"></div></div>
+        <div>
+          <h4>No financial model for new branch</h4>
+          <p>You want to open a second clinic but can't present a bank or investor with a proper feasibility study.</p>
+        </div>
+      </div>
+      <div class="pain-item">
+        <div><div class="pain-item-dot"></div></div>
+        <div>
+          <h4>Doctor productivity blindness</h4>
+          <p>5 specialists on salary. No idea which one drives the most revenue vs their cost to the clinic.</p>
+        </div>
+      </div>
+      <div class="pain-item">
+        <div><div class="pain-item-dot"></div></div>
+        <div>
+          <h4>High overhead with no tracking</h4>
+          <p>Rent, equipment leasing, staff — costs are high and growing but no monthly system to manage and control them.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section">
+  <div class="services-header">
+    <div>
+      <div class="section-label">What We Do</div>
+      <h2 class="section-title">Financial systems built<br>for <em>clinic groups</em></h2>
+    </div>
+    <p class="services-intro-text">We build the financial infrastructure your clinic needs to operate with clarity — monthly reporting, cost analysis, receivables management, and strategic planning. All delivered remotely, at a fraction of the cost of a full-time CFO.</p>
+  </div>
+
+  <div class="services-table">
+    <div class="service-row service-row-head">
+      <div class="service-cell">Service</div>
+      <div class="service-cell">What it means for you</div>
+      <div class="service-cell">Monthly</div>
+    </div>
+    <div class="service-row">
+      <div class="service-cell"><span class="service-name">Monthly P&L</span></div>
+      <div class="service-cell">Full profit & loss with overhead breakdown — know your real profitability every month, not just at year end.</div>
+      <div class="service-cell"><span class="check">✓</span></div>
+    </div>
+    <div class="service-row">
+      <div class="service-cell"><span class="service-name">Revenue per Doctor</span></div>
+      <div class="service-cell">Revenue generated and costs associated with each specialist — know who drives your growth and who doesn't.</div>
+      <div class="service-cell"><span class="check">✓</span></div>
+    </div>
+    <div class="service-row">
+      <div class="service-cell"><span class="service-name">Insurance Receivables</span></div>
+      <div class="service-cell">Claims filed, pending, and overdue tracked in one dashboard. Stop losing money to uncollected insurance payments.</div>
+      <div class="service-cell"><span class="check">✓</span></div>
+    </div>
+    <div class="service-row">
+      <div class="service-cell"><span class="service-name">Cost Per Procedure</span></div>
+      <div class="service-cell">Which treatments are actually profitable after all overhead is applied? We calculate it so you can price correctly.</div>
+      <div class="service-cell"><span class="check">✓</span></div>
+    </div>
+    <div class="service-row">
+      <div class="service-cell"><span class="service-name">Cash Flow Forecast</span></div>
+      <div class="service-cell">Rolling 12-month forecast aligned with insurance payment cycles. No more cash surprises.</div>
+      <div class="service-cell"><span class="check">✓</span></div>
+    </div>
+    <div class="service-row">
+      <div class="service-cell"><span class="service-name">Multi-Branch Reporting</span></div>
+      <div class="service-cell">Consolidated view across all clinic locations — one monthly report showing total group performance.</div>
+      <div class="service-cell"><span class="check">✓</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TIERS -->
+<section class="tiers-section" id="tiers">
+  <div class="section-label">Our Packages</div>
+  <h2 class="section-title">Three levels of<br><em>financial partnership</em></h2>
+  <div class="tiers-grid">
+    <div class="tier-card">
+      <div class="tier-name">Essential</div>
+      <div class="tier-sub">Single branch · Building foundations</div>
+      <div class="tier-divider"></div>
+      <ul class="tier-features">
+        <li class="highlight">Monthly P&L with overhead breakdown</li>
+        <li>Cash flow statement & 3-month rolling forecast</li>
+        <li>Basic accounts receivable tracking (insurance claims)</li>
+        <li>Revenue by treatment category</li>
+        <li>One 60-min founder call per month</li>
+        <li>WhatsApp / email support (24hr response)</li>
+      </ul>
+    </div>
+    <div class="tier-card featured">
+      <div class="tier-badge">Recommended</div>
+      <div class="tier-name">Clinic Intelligence</div>
+      <div class="tier-sub">Established clinic · 2–5 doctors</div>
+      <div class="tier-divider"></div>
+      <ul class="tier-features">
+        <li class="highlight">Everything in Essential</li>
+        <li class="highlight">Revenue & productivity per doctor breakdown</li>
+        <li class="highlight">Cost per procedure analysis</li>
+        <li class="highlight">Insurance receivables management dashboard</li>
+        <li>Budget vs actuals with monthly written commentary</li>
+        <li>Rolling 12-month cash flow forecast</li>
+        <li>Two founder calls per month (60–90 min)</li>
+        <li>Quarterly business review & annual plan</li>
+      </ul>
+    </div>
+    <div class="tier-card">
+      <div class="tier-name">Multi-Branch</div>
+      <div class="tier-sub">2+ locations · Raising capital</div>
+      <div class="tier-divider"></div>
+      <ul class="tier-features">
+        <li class="highlight">Everything in Clinic Intelligence</li>
+        <li class="highlight">Consolidated multi-branch reporting</li>
+        <li class="highlight">Branch-by-branch profitability analysis</li>
+        <li>New branch feasibility study (1 per quarter)</li>
+        <li>Equipment purchase ROI analysis</li>
+        <li>Financing & bank preparation support</li>
+        <li>Investor-ready reporting package</li>
+        <li>Priority support (4hr response)</li>
+      </ul>
+    </div>
+  </div>
+  <div style="margin-top:24px; padding:28px 32px; border:1px solid rgba(16,185,129,0.2); background:rgba(16,185,129,0.05);">
+    <p style="font-size:13px; color:rgba(255,255,255,0.55);">
+      <span style="color:var(--mint); font-weight:500;">Free Financial Health Check for new clients.</span> We review your P&L, cash flow, cost structure, and receivables in 2–3 days and present the findings with zero commitment. One-off projects also available: insurance billing audits, branch feasibility studies, equipment ROI analysis, investor financial models.
+    </p>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section">
+  <div class="section-label">How We Work</div>
+  <h2 class="section-title">Structured. Methodical.<br><em>Built for busy clinic owners.</em></h2>
+  <div class="process-timeline">
+    <div class="timeline-item active">
+      <div class="timeline-dot">1</div>
+      <h4>Initial Consultation</h4>
+      <p>We meet in person or virtually to understand your clinic's business model, financial pain points, key challenges, and growth ambitions. We agree on scope and objectives before starting anything.</p>
+    </div>
+    <div class="timeline-item active">
+      <div class="timeline-dot">2</div>
+      <h4>Financial Assessment (2–3 days)</h4>
+      <p>We review your P&L, balance sheet, cash flow history, cost structure, and insurance receivables. You receive a Financial Health Snapshot — a clear summary of where you stand.</p>
+    </div>
+    <div class="timeline-item active">
+      <div class="timeline-dot">3</div>
+      <h4>Deep Data Analysis (3–5 days)</h4>
+      <p>We identify margin leaks, underperforming treatments, cost center inefficiencies, and build your first KPI dashboard aligned to how your clinic actually operates.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot">4</div>
+      <h4>Strategy & Planning</h4>
+      <p>We develop a financial strategy aligned with your goals — pricing adjustments, cost reduction opportunities, cash flow improvements — with best, base, and worst-case scenarios.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot">5</div>
+      <h4>System Implementation</h4>
+      <p>We build and deploy your monthly reporting system — P&L template, cash flow model, KPI dashboard, and receivables tracker — tailored to your clinic's structure.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot">6</div>
+      <h4>Ongoing Monthly Partnership</h4>
+      <p>Monthly performance reports delivered, founder calls conducted, and continuous strategic support provided. Your numbers, every month, without the full-time CFO cost.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDERS -->
+<section class="founders-section">
+  <div class="section-label">Who We Are</div>
+  <h2 class="section-title">Multinational finance expertise.<br>Applied to <em>your clinic.</em></h2>
+  <div class="founders-grid">
+    <div class="founder-card">
+      <div class="founder-role">Founding Partner</div>
+      <div class="founder-name">Stefania Anghel</div>
+      <p class="founder-bio">Audit & financial analysis professional with 7 years of experience across FP&A, audit, financial controls, budgeting, and analytical reporting within multinational environments (Oil & Gas, Consulting, Banking). Core expertise in financial planning and forecasting, profitability and variance analysis, and management reporting. Tools: SAP, BPC, Power BI.</p>
+    </div>
+    <div class="founder-card">
+      <div class="founder-role">Founding Partner</div>
+      <div class="founder-name">Catherine Candea</div>
+      <p class="founder-bio">Master's in International Finance & Entrepreneurship. 8 years of experience in treasury administration within multinational environments. Deep expertise in liquidity planning, cash flow management, and financial performance monitoring. Multidisciplinary approach bridging finance, controlling, and data analysis. "Cash is the heartbeat of the company."</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Your clinic deserves<br>financial clarity as strong as<br><em>your clinical standards.</em></h2>
+  <p>Start with a free financial health check. No commitment required.</p>
+  <a href="mailto:consulting@horizonuae.info" class="btn">Book Your Free Health Check</a>
+  <span class="cta-email">consulting@horizonuae.info</span>
+</section>
+
+<footer>
+  <div class="footer-logo">HORIZON<span>.</span></div>
+  <div class="footer-copy">Redefining the Financial Skyline of your Business · Dubai, UAE</div>
+</footer>
+
+</body>
+</html>
